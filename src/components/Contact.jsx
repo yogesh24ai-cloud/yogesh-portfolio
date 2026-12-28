@@ -1,56 +1,102 @@
+import {
+  ArrowUpRight,
+  Mail,
+  MapPin,
+  Phone,
+  RotateCcw,
+} from 'lucide-react'
+import GithubIcon from './GithubIcon'
+import Reveal from './Reveal'
+import { PERSONAL_INFO } from '../data/portfolioData'
 
-import { ArrowUpRight } from 'lucide-react'
-
-const Contact = () => {
+const Contact = ({ onWatchAgain }) => {
   return (
-    <section id="contact" className="relative py-28">
+    <section id="contact" className="relative py-16 sm:py-24">
       <div className="section-container">
-        <div className="glass-card relative overflow-hidden px-8 py-20 text-center sm:px-20 sm:py-24">
-          <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#b6ff5c]/10 blur-[100px]" />
-          <div className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[#78e64c]/10 blur-[90px]" />
+        <Reveal variant="frame">
+          <div className="glass-card relative overflow-hidden px-7 py-16 text-center sm:px-16 sm:py-24">
+          {/* Contact ambient glows */}
+          <div className="cinema-grid pointer-events-none absolute inset-0 opacity-35" />
+          <div className="animate-glow pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#b6ff5c]/[0.11] blur-[110px]" />
+          <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#78e64c]/[0.10] blur-[110px]" />
 
-          <div className="relative">
+          <div className="relative z-10 mx-auto max-w-3xl">
             <p className="section-label">GET IN TOUCH</p>
 
-            <h2 className="mt-5 text-4xl font-bold sm:text-6xl">
-              Let's Build Something
-              <span className="gradient-text"> Together.</span>
+            <h2 className="mt-4 font-[Space_Grotesk] text-4xl font-bold leading-tight text-[#f5f7f2] sm:text-6xl">
+              Let&apos;s Build Something{' '}
+              <span className="gradient-text">Together.</span>
             </h2>
 
-            <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-[#a0aaa0]">
-              I'm interested in learning, sharing ideas and connecting with
-              people who are passionate about technology, AI and innovation.
+            <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-[#a0aaa0] sm:text-base">
+              Open to Software Developer Internships, collaborations, and
+              connecting with people passionate about technology, AI, and
+              practical software engineering.
             </p>
 
-            <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            {/* Primary Actions */}
+            <div className="mt-10 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
               <a
-                href="mailto:yogeshyogesh0307@gmail.com"
-                className="inline-flex w-full items-center justify-center gap-5 rounded-full bg-[#b6ff5c] px-8 py-4 font-bold text-[#080a08] transition-all duration-300 hover:bg-white hover:shadow-[0_0_25px_rgba(182,255,92,0.25)] sm:w-auto"
-                style={{ color: '#080a08' }}
+                href={`mailto:${PERSONAL_INFO.email}`}
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#b6ff5c] px-8 py-4 text-sm font-bold text-[#080a08] shadow-[0_0_32px_rgba(182,255,92,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f5f7f2] sm:w-auto"
               >
+                <Mail size={17} />
                 Say Hello
-                <ArrowUpRight size={19} />
+                <ArrowUpRight size={17} />
               </a>
 
               <a
-                href="https://github.com/yogesh24ai-cloud"
+                href={PERSONAL_INFO.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex w-full items-center justify-center gap-5 rounded-full border border-white/10 px-8 py-4 font-bold text-[#f5f7f2] transition-all duration-300 hover:border-[#b6ff5c] hover:text-[#b6ff5c] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-8 py-4 text-sm font-bold text-[#f5f7f2] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#b6ff5c] hover:text-[#b6ff5c] sm:w-auto"
               >
+                <GithubIcon size={17} />
                 View GitHub
-                <ArrowUpRight size={19} />
+                <ArrowUpRight size={17} />
               </a>
+
+              <button
+                type="button"
+                onClick={onWatchAgain}
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#b6ff5c]/35 bg-[#b6ff5c]/[0.08] px-7 py-4 text-sm font-bold text-[#b6ff5c] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#b6ff5c] hover:text-[#080a08] sm:w-auto"
+              >
+                <RotateCcw size={16} />
+                Back to Home
+              </button>
             </div>
 
-            <a
-              href="mailto:yogeshyogesh0307@gmail.com"
-              className="mt-8 inline-block text-sm text-[#a0aaa0] transition-colors duration-300 hover:text-[#b6ff5c]"
-            >
-              yogeshyogesh0307@gmail.com
-            </a>
+            {/* Direct Contact Strip */}
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 border-t border-white/10 pt-8 text-xs text-[#a0aaa0] sm:text-sm">
+              <a
+                href={`mailto:${PERSONAL_INFO.email}`}
+                className="inline-flex items-center gap-2 transition-colors hover:text-[#b6ff5c]"
+              >
+                <Mail size={14} className="text-[#b6ff5c]" />
+                {PERSONAL_INFO.email}
+              </a>
+              <a
+                href={`mailto:${PERSONAL_INFO.collegeEmail}`}
+                className="inline-flex items-center gap-2 transition-colors hover:text-[#b6ff5c]"
+              >
+                <Mail size={14} className="text-[#78e64c]" />
+                {PERSONAL_INFO.collegeEmail}
+              </a>
+              <a
+                href={`tel:${PERSONAL_INFO.phone}`}
+                className="inline-flex items-center gap-2 transition-colors hover:text-[#b6ff5c]"
+              >
+                <Phone size={14} className="text-[#b6ff5c]" />
+                {PERSONAL_INFO.phone}
+              </a>
+              <span className="inline-flex items-center gap-2">
+                <MapPin size={14} className="text-[#b6ff5c]" />
+                {PERSONAL_INFO.location}
+              </span>
+            </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   )

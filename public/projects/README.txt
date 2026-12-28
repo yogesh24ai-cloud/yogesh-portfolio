@@ -1,0 +1,1 @@
+Place real project screenshots here (e.g. projectshield.png, tamil-movie-explorer.png, codementorai.png, event-management-system.png) and set the corresponding `screenshot` path in src/data/portfolioData.js.
